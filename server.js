@@ -3,6 +3,7 @@ import fs from "node:fs/promises"
 
 const app = express()
 
+
 // MIDDLEWARE DE CONFIGURACION 
 app.use(express.json())
 app.use(express.urlencoded({extended: true}))
