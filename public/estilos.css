@@ -1,0 +1,38 @@
+body{
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    background-color: #11224E
+}
+
+h1{
+    color: white;
+}
+
+p{
+    color: white;
+    margin: 10px 80px 10px 80px;
+    padding: 0px 260px ;
+}
+
+.form{
+    font-size: 20px;
+    color: white;
+    border-radius: 10px;
+    background-color: red;
+    padding: 10px 15px 10px 15px;
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+}
+
+button{
+    display: flex;
+    align-self: center;
+    font-weight: bold;
+}
+
+button:hover{
+    background-color: black;
+    color: white;
+}
