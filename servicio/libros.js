@@ -1,46 +1,27 @@
-import fs from "node:fs/promises"
+import modeloFS from "../modelo/libroFS.js"
 
 const obtenerLibros = async () => {
-    const libros = JSON.parse(await fs.readFile("libros.json", "utf-8"))
+    const libros = await modeloFS.obtenerLibros()
     return libros
 }
 
 const obtenerLibrosPorId = async id => {
-    const libros = JSON.parse(await fs.readFile("libros.json", "utf-8"))
-    const libro = libros.find(p => p.id == id)
+    const libro = await modeloFS.obtenerLibrosPorId(id)
     return libro 
 }
 
 const guardarLibro = async (libro) => {
-    const libros = JSON.parse(await fs.readFile("libros.json", "utf-8"))
-    const index = libros.length - 1
-    libro.id = String(parseInt(libros[index]?.id || 0) + 1)
-    libros.push(libro)
-    fs.writeFile("libros.json", JSON.stringify(libros, null, '\t'))
+    const libroGuardado = await modeloFS.guardarLibro(libro)
+    return libroGuardado
+}
+
+const modificaLibro = async (id, datos) => {
+    const libro = await modeloFS.modificaLibro(id,datos)
     return libro
 }
 
-const modificaLibro = async (id,datos) => {
-    const libros = JSON.parse(await fs.readFile("libros.json", "utf-8"))
-
-    const index = libros.findIndex(p => p.id == id)
-
-    if (index != -1) {
-        const libroAnterior = libros[index]
-        const libroModificado = libros.splice(index, 1, { ...libroAnterior, ...datos })[0]
-        await fs.writeFile("libros.json", JSON.stringify(libros, null, '\t'))
-        return libroModificado
-    } else {
-        return {}
-    }
-}
-
 const elminarLibro = async (id) => {
-    const libros = JSON.parse(await fs.readFile("libros.json", "utf-8"))
-
-    const index = libros.findIndex(p => p.id == id)
-    const libroBorrado = libros.splice(index, 1)[0]
-    await fs.writeFile("libros.json", JSON.stringify(libros, null, '\t'))
+    const libroBorrado = await modeloFS.elminarLibro(id)
     return libroBorrado
 }
 
