@@ -1,6 +1,6 @@
 import express from "express"
-import fs from "node:fs/promises"
 import controladorLibros from "../controlador/libros.js"
+
 const router = express.Router()
 
 //-->GET 
