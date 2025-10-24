@@ -34,5 +34,17 @@
 		"autor": "Donovan",
 		"año": "2010",
 		"id": "6"
+	},
+	{
+		"titulo": "Up",
+		"autor": "Urriutu",
+		"año": "2018",
+		"id": "7"
+	},
+	{
+		"titulo": "Gladiador",
+		"autor": "Russel Crowe",
+		"año": "1999",
+		"id": "8"
 	}
 ]

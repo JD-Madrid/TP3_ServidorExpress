@@ -30,6 +30,8 @@ button{
     display: flex;
     align-self: center;
     font-weight: bold;
+    border-radius: 10px;
+    padding: 8px 20px 8px 20px;
 }
 
 button:hover{
